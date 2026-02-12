@@ -96,7 +96,6 @@ private:
             juce::ignoreUnused (D, B);
 
             using namespace TanhIntegrals;
-            using Power::ipow;
 
             ADAAWaveshaper<T, mode>::initialise (
                 [&] (auto x)
@@ -105,11 +104,11 @@ private:
                 },
                 [&] (auto x)
                 {
-                    return (2.0 / ipow<2> (D)) * tanhAD1 (x * D) - B * ipow<2> (x) / 2.0;
+                    return (2.0 / Power::ipow<2> (D)) * tanhAD1 (x * D) - B * Power::ipow<2> (x) / 2.0;
                 },
                 [&] (auto x)
                 {
-                    return (2.0 / ipow<3> (D)) * tanhAD2 (x * D) - B * ipow<3> (x) / 6.0;
+                    return (2.0 / Power::ipow<3> (D)) * tanhAD2 (x * D) - B * Power::ipow<3> (x) / 6.0;
                 },
                 -range,
                 range,

@@ -471,7 +471,7 @@ void integerPowerT (T* dest, const T* src, int exponent, int numValues) noexcept
     // negative values are not supported!
     jassert (exponent >= 0);
 
-    using Power::ipow;
+
     switch (exponent)
     {
         case 0:
@@ -485,59 +485,59 @@ void integerPowerT (T* dest, const T* src, int exponent, int numValues) noexcept
             break;
         case 3:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<3> (x); });
+                             { return Power::ipow<3> (x); });
             break;
         case 4:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<4> (x); });
+                             { return Power::ipow<4> (x); });
             break;
         case 5:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<5> (x); });
+                             { return Power::ipow<5> (x); });
             break;
         case 6:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<6> (x); });
+                             { return Power::ipow<6> (x); });
             break;
         case 7:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<7> (x); });
+                             { return Power::ipow<7> (x); });
             break;
         case 8:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<8> (x); });
+                             { return Power::ipow<8> (x); });
             break;
         case 9:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<9> (x); });
+                             { return Power::ipow<9> (x); });
             break;
         case 10:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<10> (x); });
+                             { return Power::ipow<10> (x); });
             break;
         case 11:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<11> (x); });
+                             { return Power::ipow<11> (x); });
             break;
         case 12:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<12> (x); });
+                             { return Power::ipow<12> (x); });
             break;
         case 13:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<13> (x); });
+                             { return Power::ipow<13> (x); });
             break;
         case 14:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<14> (x); });
+                             { return Power::ipow<14> (x); });
             break;
         case 15:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<15> (x); });
+                             { return Power::ipow<15> (x); });
             break;
         case 16:
             detail::unaryOp (dest, src, numValues, [] (auto x)
-                             { return ipow<16> (x); });
+                             { return Power::ipow<16> (x); });
             break;
         default:
             // this method will not be as fast for values outside the range [0, 16]
