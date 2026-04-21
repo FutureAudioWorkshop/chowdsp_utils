@@ -4,6 +4,18 @@
 
 #pragma once
 
+// SubLabXL patch: pre-define MOODYCAMEL_MAYBE_ALIGN_TO_CACHELINE as empty so
+// moodycamel skips its conditional block that includes CoreFoundation on
+// Apple targets. That include transitively pulls in MacTypes.h which defines
+// a global `Point` type that collides with juce::Point (imported via
+// `using namespace juce` from JuceHeader.h). Skipping the alignment macro
+// is safe: moodycamel's queues stay unaligned (same as the macOS < 10.14
+// branch), which is just a micro-perf loss on contention, not a correctness
+// issue.
+#ifndef MOODYCAMEL_MAYBE_ALIGN_TO_CACHELINE
+#define MOODYCAMEL_MAYBE_ALIGN_TO_CACHELINE
+#endif
+
 #include "atomicops.h"
 #include <new>
 #include <type_traits>
